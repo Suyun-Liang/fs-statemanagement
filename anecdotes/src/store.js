@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import anecdoteService from "./service/anecdotes";
-import { useShallow } from "zustand/shallow";
 
 const anecdotesAtStart = [
   "If it hurts, do it more often",
@@ -44,12 +43,20 @@ const useAnecdoteStore = create((set, get) => ({
     filter: (input) => set(() => ({ filter: input.toLowerCase().trim() })),
     initial: async () => {
       const anecdotes = await anecdoteService.getAll();
-      set(() => ({ anecdotes }));
+      set(() => ({
+        anecdotes: anecdotes.toSorted((a, b) => b.votes - a.votes),
+      }));
+    },
+    deleteAnecdote: async (id) => {
+      const deletedAnecdote = await anecdoteService.deleteAnecdote(id);
+      set((state) => ({
+        anecdotes: state.anecdotes.filter((a) => a.id !== deletedAnecdote.id),
+      }));
     },
   },
 }));
 
-const useNotificationStore = create((set, get) => ({
+const useNotificationStore = create((set) => ({
   notification: null,
   actions: {
     showSuccess: (message) =>

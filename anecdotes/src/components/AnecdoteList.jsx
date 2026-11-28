@@ -6,12 +6,16 @@ import {
 
 function AnecdoteList() {
   const anecdotes = useAnecdotes();
-  const { vote } = useAnecdotesControls();
+  const { vote, deleteAnecdote } = useAnecdotesControls();
   const { showSuccess } = useNotificationControls();
 
-  function handleClick(anecdote) {
-    vote(anecdote.id);
+  async function handleClick(anecdote) {
+    await vote(anecdote.id);
     showSuccess(`You voted "${anecdote.content}"`);
+  }
+  async function handleDelete(anecdote) {
+    await deleteAnecdote(anecdote.id);
+    showSuccess(`You deleted "${anecdote.content}"`);
   }
 
   return (
@@ -22,6 +26,7 @@ function AnecdoteList() {
           <div>
             has {anecdote.votes}
             <button onClick={() => handleClick(anecdote)}>vote</button>
+            <button onClick={() => handleDelete(anecdote)}>delete</button>
           </div>
         </div>
       ))}

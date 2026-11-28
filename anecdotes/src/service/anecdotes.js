@@ -34,6 +34,22 @@ async function vote(id, anecdote) {
   return await response.json();
 }
 
-async function deleteAnecdote(id) {}
+async function deleteAnecdote(id) {
+  const anecdote = await getOne(id);
+  if (anecdote?.votes !== 0) throw new Error("Cannot delete note with notes");
+  const response = await fetch(`${baseUrl}/${id}`, { method: "delete" });
+  if (!response.ok) {
+    throw new Error("Failed to delete anecdote");
+  }
+  return await response.json();
+}
 
-export default { getAll, create, vote };
+async function getOne(id) {
+  const response = await fetch(`${baseUrl}/${id}`);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch anecdotes ${id}`);
+  }
+  return await response.json();
+}
+
+export default { getAll, create, vote, deleteAnecdote };
