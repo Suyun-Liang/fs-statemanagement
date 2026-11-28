@@ -6,15 +6,16 @@ function AnecdoteForm() {
 
   function handleCreate(e) {
     e.preventDefault();
-    const blog = e.target.blog.value;
-    add(blog);
-    showSuccess(`add a anecdotes "${blog}"`);
+    const anecdote = e.target.anecdote.value;
+    add(anecdote);
+    showSuccess(`add a anecdotes "${anecdote}"`);
     e.target.reset();
   }
   return (
     <form onSubmit={handleCreate}>
+      <h2>create new</h2>
       <div>
-        <input name="blog" data-testid="new" />
+        <input name="anecdote" data-testid="new" />
       </div>
       <button>create</button>
     </form>

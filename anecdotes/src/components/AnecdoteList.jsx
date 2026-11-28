@@ -11,7 +11,7 @@ function AnecdoteList() {
 
   async function handleClick(anecdote) {
     await vote(anecdote.id);
-    showSuccess(`You voted "${anecdote.content}"`);
+    showSuccess(`you voted '${anecdote.content}'`);
   }
   async function handleDelete(anecdote) {
     await deleteAnecdote(anecdote.id);
@@ -26,7 +26,9 @@ function AnecdoteList() {
           <div>
             has {anecdote.votes}
             <button onClick={() => handleClick(anecdote)}>vote</button>
-            <button onClick={() => handleDelete(anecdote)}>delete</button>
+            {anecdote.votes === 0 && (
+              <button onClick={() => handleDelete(anecdote)}>delete</button>
+            )}
           </div>
         </div>
       ))}
