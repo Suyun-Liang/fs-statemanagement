@@ -19,7 +19,7 @@ function AnecdoteList() {
   }
 
   return (
-    <>
+    <div className="anecdotesList">
       {anecdotes.map((anecdote) => (
         <div key={anecdote.id}>
           <div>{anecdote.content}</div>
@@ -32,7 +32,7 @@ function AnecdoteList() {
           </div>
         </div>
       ))}
-    </>
+    </div>
   );
 }
 
