@@ -1,10 +1,16 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import anecdotesService from "../service/anecdotes";
+import { useAnecdotes } from "../hooks/useAnecdotes";
+
 const AnecdoteForm = () => {
+  const { addAnecdote } = useAnecdotes();
   const onCreate = (event) => {
-    event.preventDefault()
-    const content = event.target.anecdote.value
-    event.target.reset()
-    console.log('new anecdote')
-  }
+    event.preventDefault();
+    const content = event.target.anecdote.value;
+    event.target.reset();
+    addAnecdote(content);
+    console.log("new anecdote");
+  };
 
   return (
     <div>
@@ -14,7 +20,7 @@ const AnecdoteForm = () => {
         <button type="submit">create</button>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default AnecdoteForm
+export default AnecdoteForm;
