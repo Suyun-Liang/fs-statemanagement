@@ -16,10 +16,16 @@ async function add(anecdote) {
   };
 
   const res = await fetch(baseUrl, option);
+  const data = await res.json();
+
   if (!res.ok) {
-    throw new Error("Failed to fetch anecdotes");
+    if (res.status === 400) {
+      throw new Error(data.error);
+    } else {
+      throw new Error("Failed to fetch anecdotes");
+    }
   }
-  return await res.json();
+  return data;
 }
 
 async function vote(anecdote) {

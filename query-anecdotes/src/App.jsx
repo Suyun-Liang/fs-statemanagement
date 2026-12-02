@@ -1,13 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
-import anecdotesService from "./service/anecdotes";
 import { useAnecdotes } from "./hooks/useAnecdotes";
 
 const App = () => {
   const { anecdotes, isPending, isError, vote } = useAnecdotes();
 
-  const handleVote = (anecdote) => {
+  const handleVote = async (anecdote) => {
     console.log("vote");
     vote(anecdote);
   };
